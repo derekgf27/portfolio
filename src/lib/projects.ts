@@ -44,7 +44,7 @@ export const projects: ProjectCaseStudy[] = [
       "Built scalable data pipeline for pitch-by-pitch ingestion",
       "Delivered responsive views for sideline and office use",
     ],
-    liveUrl: "https://baseball-analytics-a4jt.vercel.app/",
+    liveUrl: "https://baseball-analytics-ruby.vercel.app/",
     githubUrl: "https://github.com/derekgf27",
     accent: "#3b82f6",
     metrics: [

@@ -21,14 +21,6 @@ export const siteConfig = {
   ],
 };
 
-export const metrics = [
-  { value: "5", label: "Shipped Projects" },
-  { value: "3", label: "Professional Internships" },
-  { value: "40+", label: "Advanced Baseball Metrics" },
-  { value: "2", label: "Client Marketing Sites" },
-  { value: "Cloud", label: "Firebase · Supabase · Vercel" },
-];
-
 export const philosophy = [
   {
     title: "Build Real Solutions",
@@ -64,15 +56,4 @@ export const careerPath = [
     stage: "Shipping Products & Client Sites",
     detail: "Analytics platforms, ops tools, and custom websites for real businesses",
   },
-];
-
-export const heroTechIcons = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Supabase",
-  "Firebase",
-  "PostgreSQL",
-  "Git",
-  "Vercel",
 ];

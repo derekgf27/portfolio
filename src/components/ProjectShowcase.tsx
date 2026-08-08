@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { ProjectCaseStudy } from "@/lib/projects";
+import { useMotionSafe } from "@/lib/motion";
 import { ScreenshotMockup } from "./ScreenshotMockup";
 import { Button } from "./Button";
 
@@ -15,26 +16,26 @@ type ProjectShowcaseProps = {
 
 export function ProjectShowcase({ project, index, featured }: ProjectShowcaseProps) {
   const reversed = index % 2 === 1;
+  const { fadeInView } = useMotionSafe();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6 }}
-      className="group"
-    >
+    <motion.article {...fadeInView(0)} className="group">
       <div
         className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${
           reversed ? "lg:[direction:rtl]" : ""
         }`}
       >
         <div className={`${reversed ? "lg:[direction:ltr]" : ""}`}>
-          <Link href={`/projects/${project.slug}`} className="block">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
             <ScreenshotMockup
               label={project.screenshots[0]?.label ?? "Dashboard"}
               variant={project.screenshots[0]?.variant ?? "dashboard"}
+              src={project.screenshots[0]?.src}
               accent={project.accent}
+              priority={featured || index === 0}
               className={`transition-transform duration-500 group-hover:scale-[1.01] ${
                 featured ? "lg:scale-[1.02]" : ""
               }`}

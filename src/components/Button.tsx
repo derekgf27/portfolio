@@ -17,9 +17,9 @@ export function Button({
   className,
 }: ButtonProps) {
   const styles = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-200",
+    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     variant === "primary" &&
-      "bg-foreground text-background hover:bg-foreground/90 hover:shadow-lg hover:shadow-white/5",
+      "bg-foreground text-background hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10",
     variant === "secondary" &&
       "border border-border bg-surface-elevated text-foreground hover:border-foreground/20 hover:bg-surface",
     variant === "ghost" && "text-muted hover:text-foreground",

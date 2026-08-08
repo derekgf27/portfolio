@@ -4,7 +4,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Projects — Derek Garcia",
+  title: "Projects",
   description:
     "Production applications and client websites — baseball analytics, event reservations, enterprise IT, and custom business sites.",
 };

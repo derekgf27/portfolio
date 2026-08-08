@@ -1,6 +1,8 @@
 export type ProjectScreenshot = {
   label: string;
   variant: "dashboard" | "analytics" | "mobile" | "admin" | "scheduling";
+  /** Real product screenshot under /public — preferred over CSS mockup when set */
+  src?: string;
 };
 
 export type ProjectCaseStudy = {
@@ -45,7 +47,7 @@ export const projects: ProjectCaseStudy[] = [
       "Delivered responsive views for sideline and office use",
     ],
     liveUrl: "https://baseball-analytics-ruby.vercel.app/",
-    githubUrl: "https://github.com/derekgf27",
+    githubUrl: "https://github.com/derekgf27/BaseballAnalytics",
     accent: "#3b82f6",
     metrics: [
       { value: "40+", label: "Advanced Metrics" },
@@ -84,10 +86,11 @@ export const projects: ProjectCaseStudy[] = [
       "ML-powered pitch sequence recommendations",
     ],
     screenshots: [
-      { label: "Analytics Dashboard", variant: "analytics" },
-      { label: "Player Performance", variant: "dashboard" },
-      { label: "Mobile View", variant: "mobile" },
-      { label: "Metric Explorer", variant: "admin" },
+      {
+        label: "Role Hub",
+        variant: "dashboard",
+        src: "/projects/27outs-homepage.webp",
+      },
     ],
   },
   {
@@ -147,11 +150,11 @@ export const projects: ProjectCaseStudy[] = [
       "Email notifications and calendar sync (Google/Outlook)",
     ],
     screenshots: [
-      { label: "Operations Dashboard", variant: "dashboard" },
-      { label: "New Reservation", variant: "scheduling" },
-      { label: "Calendar View", variant: "scheduling" },
-      { label: "Analytics", variant: "analytics" },
-      { label: "Mobile Layout", variant: "mobile" },
+      {
+        label: "Operations Dashboard",
+        variant: "dashboard",
+        src: "/projects/antesala-homepage.webp",
+      },
     ],
   },
   {
@@ -210,9 +213,6 @@ export const projects: ProjectCaseStudy[] = [
     ],
     screenshots: [
       { label: "Admin Dashboard", variant: "admin" },
-      { label: "Equipment Intake", variant: "dashboard" },
-      { label: "User Management", variant: "admin" },
-      { label: "Inventory Search", variant: "dashboard" },
     ],
   },
   {
@@ -273,10 +273,11 @@ export const projects: ProjectCaseStudy[] = [
       "Online quote request flow with photo upload",
     ],
     screenshots: [
-      { label: "Marketing Home", variant: "dashboard" },
-      { label: "Services Overview", variant: "admin" },
-      { label: "Mobile Layout", variant: "mobile" },
-      { label: "Contact Form", variant: "scheduling" },
+      {
+        label: "Marketing Home",
+        variant: "dashboard",
+        src: "/projects/ponce-floor-homepage.webp",
+      },
     ],
   },
   {
@@ -337,10 +338,11 @@ export const projects: ProjectCaseStudy[] = [
       "CMS-backed content updates for testimonials and FAQs",
     ],
     screenshots: [
-      { label: "Brand Home", variant: "dashboard" },
-      { label: "Services", variant: "admin" },
-      { label: "Mobile Layout", variant: "mobile" },
-      { label: "Consultation Form", variant: "scheduling" },
+      {
+        label: "Brand Home",
+        variant: "dashboard",
+        src: "/projects/rir-elevate-homepage.webp",
+      },
     ],
   },
 ];

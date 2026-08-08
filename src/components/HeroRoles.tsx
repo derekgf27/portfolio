@@ -2,13 +2,14 @@
 
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/site";
+import { useMotionSafe } from "@/lib/motion";
 
 export function HeroRoles() {
+  const { fadeUp, reduce } = useMotionSafe();
+
   return (
     <motion.div
-      initial={{ opacity: 0, x: 24 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.55, delay: 0.15 }}
+      {...fadeUp(0.15)}
       className="relative w-full max-w-sm lg:max-w-none lg:justify-self-end"
     >
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-accent/20 via-transparent to-transparent opacity-60" />
@@ -23,12 +24,16 @@ export function HeroRoles() {
           {siteConfig.rotatingTitles.map((title, i) => (
             <motion.li
               key={title}
-              initial={{ opacity: 0, x: 12 }}
+              initial={reduce ? false : { opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: 0.25 + i * 0.07 }}
-              className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.02]"
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : { duration: 0.4, delay: 0.25 + i * 0.07 }
+              }
+              className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-foreground/[0.03]"
             >
-              <span className="font-mono text-xs tabular-nums text-muted/60">
+              <span className="font-mono text-xs tabular-nums text-muted">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span

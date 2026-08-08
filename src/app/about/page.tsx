@@ -6,7 +6,7 @@ import { TechStackGrid } from "@/components/TechStackGrid";
 import { careerPath, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — Derek Garcia",
+  title: "About",
   description:
     "Computer Science graduate building operational software and custom client websites through internships and shipped production projects.",
 };

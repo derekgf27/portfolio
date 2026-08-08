@@ -19,9 +19,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
+  const image = project.screenshots[0]?.src;
   return {
-    title: `${project.title} — Case Study`,
+    title: project.title,
     description: project.description,
+    openGraph: {
+      title: `${project.title} — Case Study`,
+      description: project.description,
+      images: image ? [{ url: image }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Case Study`,
+      description: project.description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 
@@ -55,7 +67,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-2 rounded-lg text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <ArrowLeft size={16} />
             All projects
@@ -98,7 +110,9 @@ export default async function ProjectPage({ params }: Props) {
           <ScreenshotMockup
             label={project.screenshots[0]?.label ?? "Overview"}
             variant={project.screenshots[0]?.variant ?? "dashboard"}
+            src={project.screenshots[0]?.src}
             accent={project.accent}
+            priority
             className="glow"
           />
         </div>
@@ -181,26 +195,6 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
         </CaseStudySection>
       </div>
-
-      {/* Screenshots gallery */}
-      <section className="border-t border-border bg-surface py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">Screenshots</h2>
-          <p className="mt-2 text-muted">
-            Interface views across dashboards, marketing pages, and key product workflows.
-          </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {project.screenshots.map((shot) => (
-              <ScreenshotMockup
-                key={shot.label}
-                label={shot.label}
-                variant={shot.variant}
-                accent={project.accent}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
     </article>
   );
 }

@@ -1,6 +1,8 @@
-import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/site";
+
+const iconBtnClass =
+  "flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-foreground/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function Footer() {
   return (
@@ -16,7 +18,7 @@ export function Footer() {
         <div className="flex items-center gap-4">
           <a
             href={`mailto:${siteConfig.email}`}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-foreground/20 hover:text-foreground"
+            className={iconBtnClass}
             aria-label="Email"
           >
             <Mail size={18} />
@@ -25,7 +27,7 @@ export function Footer() {
             href={siteConfig.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-foreground/20 hover:text-foreground"
+            className={iconBtnClass}
             aria-label="GitHub"
           >
             <Github size={18} />
@@ -34,7 +36,7 @@ export function Footer() {
             href={siteConfig.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-foreground/20 hover:text-foreground"
+            className={iconBtnClass}
             aria-label="LinkedIn"
           >
             <Linkedin size={18} />

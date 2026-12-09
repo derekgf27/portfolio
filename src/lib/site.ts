@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Derek Garcia — Software Engineer",
   description:
     "Derek Garcia builds production software and custom client websites — analytics platforms, reservation systems, enterprise tools, and business marketing sites shipped for real use.",
-  url: "https://derekgarcia.tech",
+  url: "https://derekgarcia27.com",
   email: "derekgf27@gmail.com",
   phone: "939-222-6929",
   location: "Ponce, Puerto Rico",

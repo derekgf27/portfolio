@@ -166,6 +166,18 @@ export const projects: ProjectCaseStudy[] = [
       alt: "Antesala dashboard in Spanish with reservation totals, recent bookings, and upcoming events, using sample data",
       src: "/projects/antesala-dashboard.webp",
     },
+    gallery: [
+      {
+        label: "All reservations (sample data)",
+        alt: "Antesala reservation cards with date, room, guests, deposit status, amount paid, and balance, using sample data",
+        src: "/projects/antesala-reservations.webp",
+      },
+      {
+        label: "Calendar (sample data)",
+        alt: "Antesala monthly calendar with sample events and their rooms",
+        src: "/projects/antesala-calendar.webp",
+      },
+    ],
   },
   {
     slug: "leones-de-ponce",
@@ -208,6 +220,18 @@ export const projects: ProjectCaseStudy[] = [
       alt: "Leones de Ponce home page with the team name over a Ponce skyline and the official store box",
       src: "/projects/leones-home.webp",
     },
+    gallery: [
+      {
+        label: "Roster",
+        alt: "Leones de Ponce roster page with player photos, numbers, and names",
+        src: "/projects/leones-roster.webp",
+      },
+      {
+        label: "2026 results",
+        alt: "Leones de Ponce 2026 results with each game's date, opponent, score, and a link to its box score",
+        src: "/projects/leones-results.webp",
+      },
+    ],
   },
   {
     slug: "ponce-floor",

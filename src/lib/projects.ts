@@ -1,8 +1,8 @@
 export type ProjectScreenshot = {
   label: string;
-  variant: "dashboard" | "analytics" | "mobile" | "admin" | "scheduling";
-  /** Real product screenshot under /public — preferred over CSS mockup when set */
-  src?: string;
+  alt: string;
+  /** Product screenshot under /public */
+  src: string;
 };
 
 export type ProjectCaseStudy = {
@@ -15,18 +15,21 @@ export type ProjectCaseStudy = {
   tech: string[];
   accomplishments: string[];
   liveUrl?: string;
+  /** Button text for liveUrl; client sites are live products, not demos */
+  liveLabel?: string;
   githubUrl?: string;
   accent: string;
   metrics?: { value: string; label: string }[];
   problem: string;
   solution: string;
   keyFeatures: string[];
-  architecture: string;
-  databaseDesign: string;
-  technicalChallenges: string[];
-  lessonsLearned: string[];
-  futureImprovements: string[];
-  screenshots: ProjectScreenshot[];
+  /** Deep-dive sections are optional so smaller projects can stay short */
+  architecture?: string;
+  databaseDesign?: string;
+  technicalChallenges?: string[];
+  lessonsLearned?: string[];
+  futureImprovements?: string[];
+  screenshot: ProjectScreenshot;
 };
 
 export const projects: ProjectCaseStudy[] = [
@@ -34,186 +37,118 @@ export const projects: ProjectCaseStudy[] = [
     slug: "27outs",
     title: "27Outs",
     subtitle: "Baseball Analytics Platform",
-    tagline: "Real-time analytics for coaches and analysts",
+    tagline: "Pitch-by-pitch scorekeeping, scouting, and stats for semi-pro baseball",
     description:
-      "Real-time baseball analytics platform that transforms pitch-by-pitch game events into advanced performance insights for coaches and analysts.",
+      "A baseball analytics app with two portals: analysts score games pitch by pitch, and coaches get lineups, matchups, and a live pitch tracker in the dugout.",
     longDescription:
-      "27Outs is a data-driven baseball analytics product built to help coaching staffs move beyond box scores. The platform ingests granular game events and surfaces advanced metrics — pitch velocity trends, situational performance, and player comparisons — in dashboards designed for fast decision-making during and after games.",
+      "27Outs turns a scorekeeper's input into the numbers a coaching staff uses. Analysts record every plate appearance and pitch. The app derives batting and pitching stats, splits, spray charts, and scouting reports from those events, and coaches follow along on a tablet in the dugout. The screenshot uses sample data with MLB players; the project is not affiliated with MLB or any team.",
     tech: ["React", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
     accomplishments: [
-      "Engineered 40+ advanced baseball metrics from raw event data",
-      "Designed analytics dashboards optimized for coaching workflows",
-      "Built scalable data pipeline for pitch-by-pitch ingestion",
-      "Delivered responsive views for sideline and office use",
+      "Derives 40+ batting and pitching stats, including wOBA, FIP, and whiff rate, from raw game events",
+      "Syncs the scorekeeper's screen with the coach's pitch tracker live during games",
+      "Generates pre-game, post-game, and player reports as PDFs",
     ],
     liveUrl: "https://baseball-analytics-ruby.vercel.app/",
     githubUrl: "https://github.com/derekgf27/BaseballAnalytics",
     accent: "#3b82f6",
     metrics: [
-      { value: "40+", label: "Advanced Metrics" },
-      { value: "Real-time", label: "Event Processing" },
-      { value: "Multi-view", label: "Dashboard Access" },
+      { value: "40+", label: "Batting and pitching stats" },
+      { value: "3", label: "Roles: analyst, coach, admin" },
+      { value: "49", label: "Unit tests on stats and helpers" },
     ],
     problem:
-      "Coaching staffs often rely on delayed, aggregated statistics that don't reflect in-game context. Pitch-by-pitch data exists but is difficult to access, interpret, and act on without dedicated analytics tooling.",
+      "A box score says what happened, not why. Questions like how a hitter does against lefties, with runners in scoring position, or behind in the count need pitch-level data, and that usually means spreadsheets after the game is over.",
     solution:
-      "27Outs centralizes game event data into a purpose-built analytics platform. Coaches can filter by situation, compare players across metrics, and identify performance patterns without exporting spreadsheets or waiting on manual reports.",
+      "Record the game once, at the pitch level, and derive everything else. Analysts get full data entry, charts, and player comparisons. Coaches get their own portal with today's lineup, matchups, and hot and cold trends.",
     keyFeatures: [
-      "Pitch-by-pitch event ingestion and normalization",
-      "Advanced metric calculations (velocity, spin, situational splits)",
-      "Interactive player and team comparison dashboards",
-      "Responsive layouts for desktop and tablet sideline use",
-      "Export-ready reports for post-game review",
+      "Pitch-by-pitch game recording with count, base state, and pitch type",
+      "Live pitch tracker for the dugout tablet",
+      "Splits by handedness, venue, runners on base, and final count",
+      "Spray charts, player comparison, and opponent scouting",
+      "PDF reports for pre-game, post-game, players, and team trends",
+      "Role-based sign-in with an admin area for managing accounts",
+      "Installable as a Progressive Web App",
     ],
     architecture:
-      "Client-server architecture with a React/Next.js frontend, API layer for metric computation, and PostgreSQL via Supabase for structured event storage. Server components and edge deployment on Vercel keep dashboard loads fast.",
+      "A Next.js App Router application backed by Supabase (Postgres, Auth, and Realtime). Server components load the data and hand it to client components. All stat math lives in pure functions with no React or database code, which keeps it easy to unit test. GitHub Actions runs the type check, lint, tests, and build on every push to main and every pull request.",
     databaseDesign:
-      "Relational schema organized around games, innings, at-bats, and pitch events. Indexed query paths support filtering by player, date range, and pitch type. Aggregated views pre-compute common coaching queries.",
+      "The schema is event-first: plate appearances, pitches, and baserunning events are stored, and season totals never are. Every stat is computed from events, so correcting one plate appearance corrects every number that depends on it. When sign-in is turned on, role-based row-level security controls who can read and write each table.",
     technicalChallenges: [
-      "Normalizing heterogeneous Statcast-style event formats into a consistent schema",
-      "Computing rolling metrics efficiently across large pitch datasets",
-      "Balancing dashboard richness with sub-second load times on mobile networks",
+      "Saving a plate appearance and its pitch log together. A dropped connection could leave one without the other, so both go through a single Postgres function in one transaction.",
+      "Supabase caps each request at 1,000 rows by default, with no warning. Season queries page through results and split long ID lists so totals are never quietly wrong.",
+      "Keeping two screens in step during a live game. The recorder and the coach's tracker subscribe to the same tables through Supabase Realtime.",
     ],
     lessonsLearned: [
-      "Domain-specific UX matters as much as the analytics — coaches need answers in seconds, not clicks",
-      "Pre-aggregation beats on-the-fly computation for frequently accessed metrics",
-      "Designing the data model around coaching questions simplifies every downstream feature",
+      "Storing events instead of totals makes corrections simple and new stats cheap to add",
+      "Analysts and coaches need different screens, not the same screen with different permissions",
+      "Keeping the stat math separate from the interface is what makes it testable",
     ],
-    futureImprovements: [
-      "Live game feed integration with automatic metric updates",
-      "Custom report builder for scouting departments",
-      "Role-based access for staff, players, and front office",
-      "ML-powered pitch sequence recommendations",
-    ],
-    screenshots: [
-      {
-        label: "Role Hub",
-        variant: "dashboard",
-        src: "/projects/27outs-homepage.webp",
-      },
-    ],
+    futureImprovements: ["Pitch velocity, location, and spin rate tracking"],
+    screenshot: {
+      label: "27Outs (sample data using MLB players)",
+      alt: "27Outs analyst dashboard with season record, team batting and pitching stats, insights, and players to watch, using sample data",
+      src: "/projects/27outs-dashboard.webp",
+    },
   },
   {
     slug: "antesala",
     title: "Antesala Reservations",
     subtitle: "Restaurant Event Reservation Platform",
-    tagline: "Automated event operations for hospitality teams",
+    tagline: "Quotes, bookings, and payments for a restaurant's private events",
     description:
-      "Cloud-based reservation management platform that automates scheduling, pricing, customer management, and event operations for a high-capacity event venue.",
+      "The internal reservation system for La Antesala, a restaurant in Puerto Rico that hosts private events of up to 500 guests. Staff build a quote, book the room, and track payments in one place.",
     longDescription:
-      "Antesala Reservations is an operational platform built for a restaurant and event space managing weddings, corporate events, and large gatherings. It replaces manual quoting and spreadsheet tracking with automated pricing, real-time availability, and a centralized reservation workflow.",
-    tech: ["JavaScript", "Firebase", "Firestore", "Vercel", "jsPDF"],
+      "Antesala Reservations handles an event from first quote to final payment. Staff pick the room, menu, drinks, and services, and the price updates as they go. The booking then appears on the shared calendar, and the invoice exports as a PDF. The interface is in Spanish, for the people who use it.",
+    tech: ["JavaScript", "HTML", "CSS", "Firebase", "Firestore", "jsPDF", "Vercel"],
     accomplishments: [
-      "Automated multi-tier pricing with tax, tip, and deposit calculations",
-      "Built real-time reservation sync across dashboard, calendar, and analytics",
-      "Designed modular food, beverage, and service configuration system",
-      "Deployed isolated demo environment for portfolio and sales use",
+      "Prices food, drinks, services, taxes, tip, and deposit as staff build the quote",
+      "Warns staff when a booking overlaps another in the same room",
+      "Tracks deposits and payments, and exports invoices as PDFs",
     ],
     liveUrl: "https://antesala-reservations-demo.vercel.app/",
     githubUrl: "https://github.com/derekgf27/Antesala-Reservations",
     accent: "#10b981",
     metrics: [
-      { value: "500", label: "Max Guest Capacity" },
-      { value: "Real-time", label: "Pricing Engine" },
-      { value: "Cloud", label: "Firebase Sync" },
+      { value: "500", label: "Guests per event, maximum" },
+      { value: "3", label: "Event rooms on one calendar" },
     ],
     problem:
-      "Event venues juggle complex pricing — food packages, beverages, taxes, deposits, and add-on services — across phone calls, emails, and spreadsheets. Errors in quotes and double-bookings create revenue loss and client frustration.",
+      "A private event quote combines per-person buffets, flat-rate drinks, extra services, several taxes, a tip, and a deposit. Working that out by hand is slow, and a mistake ends up on the customer's bill.",
     solution:
-      "A unified reservation platform where staff configure events through guided forms, see instant price breakdowns, and manage the full lifecycle from inquiry to event day. Real-time Firestore sync keeps every view consistent.",
+      "One form covers the whole event and recalculates the price on every change. Saved reservations feed the dashboard, calendar, and payment history, and Firestore keeps every device up to date.",
     keyFeatures: [
-      "Dynamic pricing engine with tax, tip, and deposit rules",
-      "Buffet, beverage, and entremeses configuration modals",
-      "Calendar view with month navigation and event density",
-      "Analytics dashboard for revenue, guest counts, and room utilization",
-      "PDF export for client-facing reservation summaries",
-      "Dedicated demo deployment with fictional sample data",
+      "Live pricing with taxes, tip, and percentage or custom deposits",
+      "Buffet, breakfast, dessert, beverage, and appetizer menus",
+      "Room conflict warnings and a monthly calendar",
+      "Deposit and payment history for each reservation",
+      "PDF invoices with sequential numbering",
+      "Analytics for revenue, pending deposits, and room use",
+      "Separate demo that never touches the restaurant's data",
     ],
     architecture:
-      "Single-page application with modular JavaScript classes, Firebase Firestore for persistence, and real-time listeners for live updates. Deployed on Vercel with separate production and demo environments.",
+      "A single-page app in plain JavaScript with no framework or build step. Firestore stores the data and pushes changes to every open device, and security rules limit access to signed-in staff. If a save to the cloud fails, the change stays on the device and staff see a notice.",
     databaseDesign:
-      "Firestore collections store reservation documents with nested pricing, service selections, and client metadata. Real-time listeners propagate changes to dashboard stats, calendar, and reservation lists without manual refresh.",
+      "Each reservation is one Firestore document holding the client details, menu selections, price breakdown, and payment history. Custom menu items are shared across devices. Invoice numbers come from a counter document.",
     technicalChallenges: [
-      "Modeling complex pricing rules (per-person buffets, flat-rate beverages, percentage taxes)",
-      "Keeping UI state in sync across modals, forms, and summary views",
-      "Separating demo and production data without maintaining two codebases",
+      "Modeling prices that mix per-person, flat-rate, and percentage charges, where the tip is based on the pre-tax subtotal.",
+      "Giving every invoice a unique number when two people might export at once. A Firestore transaction hands out the next one.",
+      "Letting the public try the app safely. The demo is a separate deployment with Firebase turned off, and it stores data only in the visitor's browser.",
     ],
     lessonsLearned: [
-      "Operational software must mirror how staff actually work — not idealized workflows",
-      "Pricing logic belongs in a single computation layer, not scattered across the UI",
-      "Demo environments are essential for showcasing business software safely",
+      "Pricing rules belong in one place, not spread across the forms that use them",
+      "When bookings overlap, staff need a warning they can override, not a hard block",
+      "Business software needs a safe public demo",
     ],
     futureImprovements: [
-      "Customer self-service booking portal",
-      "Payment integration for deposits and invoicing",
-      "Staff role permissions and audit logging",
-      "Email notifications and calendar sync (Google/Outlook)",
+      "Customer self-service booking",
+      "Online deposit payments",
+      "Email reminders and Google or Outlook calendar sync",
     ],
-    screenshots: [
-      {
-        label: "Operations Dashboard",
-        variant: "dashboard",
-        src: "/projects/antesala-homepage.webp",
-      },
-    ],
-  },
-  {
-    slug: "it-management",
-    title: "Enterprise IT Equipment Management",
-    subtitle: "Asset Tracking & Lifecycle System",
-    tagline: "Inventory control for enterprise IT operations",
-    description:
-      "Enterprise web application for tracking received equipment, managing user access, document uploads, and maintaining accurate IT asset records across departments.",
-    longDescription:
-      "Built during a professional IT internship, this system replaces manual asset logs with a centralized platform for receiving, assigning, and auditing enterprise equipment. It supports document attachments, user management, and searchable inventory records.",
-    tech: ["ASP.NET", "VB.NET", "SQL Server", "Bootstrap"],
-    accomplishments: [
-      "Digitized manual equipment receiving workflows for enterprise IT",
-      "Implemented role-based user management and document upload",
-      "Designed relational database schema for asset lifecycle tracking",
-      "Delivered admin interface for inventory search and reporting",
-    ],
-    githubUrl: "https://github.com/derekgf27/PHSU-Received-Equipments",
-    accent: "#8b5cf6",
-    metrics: [
-      { value: "Enterprise", label: "Deployment Context" },
-      { value: "RBAC", label: "User Management" },
-      { value: "SQL Server", label: "Relational Data" },
-    ],
-    problem:
-      "IT departments receiving hardware across multiple locations lacked a single source of truth. Paper forms and shared drives led to lost records, duplicate entries, and slow audits.",
-    solution:
-      "A centralized ASP.NET application where staff log received equipment, attach documentation, assign assets to users, and query inventory through a structured admin interface backed by SQL Server.",
-    keyFeatures: [
-      "Equipment receiving and intake forms",
-      "Document upload and attachment storage",
-      "User management with role-based access",
-      "Searchable inventory with filtering",
-      "Audit-friendly record history",
-    ],
-    architecture:
-      "Classic three-tier ASP.NET web application with server-side rendering, SQL Server for persistence, and Bootstrap for responsive admin UI. Business logic separated from data access for maintainability.",
-    databaseDesign:
-      "Normalized SQL Server schema with tables for equipment, users, departments, documents, and assignment history. Foreign keys enforce referential integrity; indexes optimize common search queries.",
-    technicalChallenges: [
-      "Migrating paper-based workflows without disrupting daily IT operations",
-      "Designing flexible document storage linked to asset records",
-      "Balancing enterprise security requirements with usability for non-technical staff",
-    ],
-    lessonsLearned: [
-      "Enterprise software adoption depends on matching existing processes, then improving them incrementally",
-      "Strong database design upfront prevents costly refactors as inventory grows",
-      "Admin UX clarity reduces training time and support burden",
-    ],
-    futureImprovements: [
-      "Barcode/QR scanning for asset check-in",
-      "Automated depreciation and lifecycle alerts",
-      "Integration with procurement systems",
-      "API layer for cross-department reporting",
-    ],
-    screenshots: [
-      { label: "Admin Dashboard", variant: "admin" },
-    ],
+    screenshot: {
+      label: "Antesala Reservations (sample data)",
+      alt: "Antesala dashboard in Spanish showing reservation totals, recent bookings, and upcoming events with sample data",
+      src: "/projects/antesala-homepage.webp",
+    },
   },
   {
     slug: "ponce-floor",
@@ -232,13 +167,9 @@ export const projects: ProjectCaseStudy[] = [
       "Integrated Formspree-backed contact form for lead capture",
     ],
     liveUrl: "https://www.poncefloor.com/",
+    liveLabel: "Visit Site",
     githubUrl: "https://github.com/derekgf27/PonceFloor",
     accent: "#DC143C",
-    metrics: [
-      { value: "Island-wide", label: "Service Coverage" },
-      { value: "30+", label: "Years Experience Showcased" },
-      { value: "ES", label: "Spanish-First Content" },
-    ],
     problem:
       "An established floor cleaning business relied on word-of-mouth and social media without a professional web presence. Potential commercial and residential clients had no central place to review services, see results, or request quotes.",
     solution:
@@ -252,33 +183,11 @@ export const projects: ProjectCaseStudy[] = [
       "Contact form with service-type selection and Formspree delivery",
       "Mobile-responsive layout and sticky WhatsApp float button",
     ],
-    architecture:
-      "Static multi-section landing page (HTML/CSS/JS) with Formspree for contact submissions. Deployed to Vercel and served on a custom domain (poncefloor.com). No backend app server — marketing content and assets are static for fast loads and simple hosting.",
-    databaseDesign:
-      "No relational database. Lead inquiries are submitted through Formspree and delivered by email. Media assets (gallery images/videos, brand logo) are stored as static files alongside the site.",
-    technicalChallenges: [
-      "Balancing rich media (gallery photos/videos) with fast mobile performance",
-      "Designing a Spanish-first layout that still feels premium for commercial clients",
-      "Wiring reliable lead capture without maintaining a custom backend",
-    ],
-    lessonsLearned: [
-      "Local service businesses convert when contact options match how customers already communicate — especially WhatsApp",
-      "Clear service lists and social proof matter more than flashy effects on service sites",
-      "Static sites with form SaaS keep ownership costs low for small business clients",
-    ],
-    futureImprovements: [
-      "Lightbox gallery for before/after comparisons",
-      "Google Maps embed for service area visibility",
-      "Analytics and conversion tracking on CTAs",
-      "Online quote request flow with photo upload",
-    ],
-    screenshots: [
-      {
-        label: "Marketing Home",
-        variant: "dashboard",
-        src: "/projects/ponce-floor-homepage.webp",
-      },
-    ],
+    screenshot: {
+      label: "Ponce Floor",
+      alt: "Ponce Floor home page in Spanish",
+      src: "/projects/ponce-floor-homepage.webp",
+    },
   },
   {
     slug: "rir-elevate",
@@ -297,13 +206,9 @@ export const projects: ProjectCaseStudy[] = [
       "Integrated EmailJS consultation form with service-type selection",
     ],
     liveUrl: "https://www.rirelevategroup.com/",
+    liveLabel: "Visit Site",
     githubUrl: "https://github.com/derekgf27/RIR-Elevate-Group",
     accent: "#EAB308",
-    metrics: [
-      { value: "EN/ES", label: "Bilingual Toggle" },
-      { value: "20+", label: "Years Experience Highlighted" },
-      { value: "3", label: "Core Service Lines" },
-    ],
     problem:
       "A business transformation consultant needed a professional web presence that communicated credibility, clarified service offerings, and made it easy for executives and organizations to request a consultation.",
     solution:
@@ -317,33 +222,11 @@ export const projects: ProjectCaseStudy[] = [
       "FAQ accordion and bilingual EN/ES toggle",
       "Consultation form via EmailJS",
     ],
-    architecture:
-      "Static HTML/CSS/JS marketing site deployed on Vercel with a custom domain. Client-side EmailJS handles consultation submissions without a custom backend.",
-    databaseDesign:
-      "No relational database. Consultation leads are sent through EmailJS; site content and brand assets are stored as static files.",
-    technicalChallenges: [
-      "Supporting bilingual EN/ES content without duplicating page structure",
-      "Keeping a premium dark brand look readable across mobile breakpoints",
-      "Wiring reliable consultation email delivery with EmailJS",
-    ],
-    lessonsLearned: [
-      "Consulting sites convert when credibility signals and a clear “request consult” path are obvious",
-      "Bilingual toggles are essential for Puerto Rico–based professional services with mixed audiences",
-      "Static sites plus form SaaS keep ownership simple for personal-brand clients",
-    ],
-    futureImprovements: [
-      "Calendar booking integration for consultations",
-      "Expanded media gallery with talks and workshop content",
-      "Analytics on CTA and form conversion rates",
-      "CMS-backed content updates for testimonials and FAQs",
-    ],
-    screenshots: [
-      {
-        label: "Brand Home",
-        variant: "dashboard",
-        src: "/projects/rir-elevate-homepage.webp",
-      },
-    ],
+    screenshot: {
+      label: "RIR Elevate Group",
+      alt: "RIR Elevate Group home page introducing consultant Rafael Irizarry",
+      src: "/projects/rir-elevate-homepage.webp",
+    },
   },
 ];
 

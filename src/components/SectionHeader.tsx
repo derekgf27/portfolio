@@ -8,6 +8,8 @@ type SectionHeaderProps = {
   title: string;
   description?: string;
   align?: "left" | "center";
+  /** Use "h1" for the main heading of a page */
+  as?: "h1" | "h2";
 };
 
 export function SectionHeader({
@@ -15,6 +17,7 @@ export function SectionHeader({
   title,
   description,
   align = "left",
+  as: Heading = "h2",
 }: SectionHeaderProps) {
   const { fadeInView } = useMotionSafe();
 
@@ -28,9 +31,9 @@ export function SectionHeader({
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+      <Heading className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
           {description}

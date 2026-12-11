@@ -92,6 +92,15 @@ body {
   background-clip: text;
 }
 
+/* Blend project brand colors toward the text color so they stay readable */
+.project-accent {
+  color: color-mix(in srgb, var(--project-accent) 55%, black);
+}
+
+.dark .project-accent {
+  color: color-mix(in srgb, var(--project-accent) 75%, white);
+}
+
 .grid-bg {
   background-image:
     linear-gradient(color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),

@@ -10,11 +10,11 @@ type MetricsProps = {
 export function Metrics({ items }: MetricsProps) {
   const { fadeInView } = useMotionSafe();
   const cols =
-    items.length <= 3
-      ? "md:grid-cols-3"
-      : items.length === 4
-        ? "md:grid-cols-2 lg:grid-cols-4"
-        : "md:grid-cols-3 lg:grid-cols-5";
+    items.length <= 2
+      ? ""
+      : items.length === 3
+        ? "md:grid-cols-3"
+        : "lg:grid-cols-4";
 
   return (
     <div className={`grid grid-cols-2 gap-4 ${cols}`}>

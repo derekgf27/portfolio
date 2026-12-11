@@ -2,8 +2,9 @@ export const siteConfig = {
   name: "Derek Garcia Ferrer",
   title: "Derek Garcia — Software Engineer",
   description:
-    "Derek Garcia builds production software and custom client websites — analytics platforms, reservation systems, enterprise tools, and business marketing sites shipped for real use.",
-  url: "https://derekgarcia27.com",
+    "Derek Garcia is a bilingual software engineer in Ponce, Puerto Rico, building full-stack web apps, including a baseball analytics platform and a restaurant reservation system, and websites for local businesses.",
+  /** www is the canonical host; the bare domain redirects to it */
+  url: "https://www.derekgarcia27.com",
   email: "derekgf27@gmail.com",
   phone: "939-222-6929",
   location: "Ponce, Puerto Rico",
@@ -12,12 +13,11 @@ export const siteConfig = {
     github: "https://github.com/derekgf27",
     linkedin: "https://www.linkedin.com/in/derek-garcia-ferrer-69640524a",
   },
-  rotatingTitles: [
-    "Software Engineer",
-    "Full-Stack Engineer",
-    "Operational Platforms",
-    "Data & Analytics Systems",
-    "Custom Business Websites",
+  focusAreas: [
+    "Full-Stack Web Apps",
+    "Data & Analytics",
+    "Business Operations Tools",
+    "Client Websites",
   ],
 };
 
@@ -25,17 +25,17 @@ export const philosophy = [
   {
     title: "Build Real Solutions",
     description:
-      "I focus on software that solves real problems — scheduling, inventory, analytics, workflows, and client websites that help businesses reach customers.",
+      "I start from a job someone already does by hand, like scoring a game or pricing an event, and build the tool that makes it faster.",
   },
   {
     title: "Design Before Code",
     description:
-      "I map user flows, data models, and system boundaries first so architecture supports the business problem, not the other way around.",
+      "I work out the data model first. In 27Outs, storing events instead of totals is what keeps every stat correct after an edit.",
   },
   {
     title: "Continuous Improvement",
     description:
-      "Production software evolves. I ship iteratively, measure impact, and refine systems based on real usage and feedback.",
+      "I release early and keep improving. 27Outs started as a small MVP and grew to include live pitch tracking, roles, and PDF reports.",
   },
 ];
 
@@ -49,11 +49,26 @@ export const techStack = {
 };
 
 export const careerPath = [
-  { stage: "Computer Science", detail: "Foundation in algorithms, systems, and software design" },
-  { stage: "IT Internship", detail: "Enterprise infrastructure and operational support" },
-  { stage: "Software Engineering Internships", detail: "Full-stack development in production environments" },
   {
-    stage: "Shipping Products & Client Sites",
-    detail: "Analytics platforms, ops tools, and custom websites for real businesses",
+    stage: "27Outs and client websites",
+    period: "Now",
+    detail: "Building 27Outs and websites for businesses in Puerto Rico",
+  },
+  {
+    stage: "Software Engineering Intern, Ciracet",
+    period: "Jun – Jul 2025",
+    detail: "Wrote bilingual technical documentation for CAMS 7, a medical asset management platform",
+  },
+  {
+    stage: "B.S. in Computer Science",
+    period: "May 2025",
+    detail: "Universidad de Puerto Rico, Ponce",
+  },
+  {
+    stage: "IT Intern, Hotel Aloft Ponce",
+    period: "Sep – Dec 2024",
+    detail: "Supported the hotel's network, phones, and reservation software",
   },
 ];
+
+export const spokenLanguages = "English (fluent) and Spanish (native)";

@@ -5,16 +5,18 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { ProjectCaseStudy } from "@/lib/projects";
 import { useMotionSafe } from "@/lib/motion";
+import { accentStyle } from "@/lib/utils";
 import { ScreenshotMockup } from "./ScreenshotMockup";
 import { Button } from "./Button";
 
 type ProjectShowcaseProps = {
   project: ProjectCaseStudy;
   index: number;
-  featured?: boolean;
+  /** h2 directly under a page title, h3 inside a titled section */
+  headingLevel?: "h2" | "h3";
 };
 
-export function ProjectShowcase({ project, index, featured }: ProjectShowcaseProps) {
+export function ProjectShowcase({ project, index, headingLevel: Heading = "h3" }: ProjectShowcaseProps) {
   const reversed = index % 2 === 1;
   const { fadeInView } = useMotionSafe();
 
@@ -31,30 +33,25 @@ export function ProjectShowcase({ project, index, featured }: ProjectShowcasePro
             className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <ScreenshotMockup
-              label={project.screenshots[0]?.label ?? "Dashboard"}
-              variant={project.screenshots[0]?.variant ?? "dashboard"}
-              src={project.screenshots[0]?.src}
-              accent={project.accent}
-              priority={featured || index === 0}
-              className={`transition-transform duration-500 group-hover:scale-[1.01] ${
-                featured ? "lg:scale-[1.02]" : ""
-              }`}
+              {...project.screenshot}
+              priority={index === 0}
+              className="transition-transform duration-500 group-hover:scale-[1.01]"
             />
           </Link>
         </div>
 
         <div className={`${reversed ? "lg:[direction:ltr]" : ""}`}>
           <p
-            className="text-xs font-medium uppercase tracking-widest"
-            style={{ color: project.accent }}
+            className="project-accent text-xs font-medium uppercase tracking-widest"
+            style={accentStyle(project.accent)}
           >
             {project.subtitle}
           </p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+          <Heading className="mt-2 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
             <Link href={`/projects/${project.slug}`} className="hover:opacity-90">
               {project.title}
             </Link>
-          </h3>
+          </Heading>
           <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
             {project.description}
           </p>
@@ -62,7 +59,7 @@ export function ProjectShowcase({ project, index, featured }: ProjectShowcasePro
           <ul className="mt-6 space-y-2">
             {project.accomplishments.slice(0, 3).map((item) => (
               <li key={item} className="flex gap-2 text-sm text-muted">
-                <span style={{ color: project.accent }}>—</span>
+                <span className="project-accent" style={accentStyle(project.accent)}>—</span>
                 {item}
               </li>
             ))}
@@ -82,7 +79,7 @@ export function ProjectShowcase({ project, index, featured }: ProjectShowcasePro
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl && (
               <Button href={project.liveUrl} variant="primary" external>
-                Live Demo
+                {project.liveLabel ?? "Live Demo"}
                 <ArrowUpRight size={16} />
               </Button>
             )}

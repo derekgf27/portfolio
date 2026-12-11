@@ -191,8 +191,8 @@ export const projects: ProjectCaseStudy[] = [
     ],
     screenshot: {
       label: "Leones de Ponce",
-      alt: "Leones de Ponce home page with the team name over a Ponce skyline, the official store box, and sponsor logos",
-      src: "/projects/leones-homepage.webp",
+      alt: "Leones de Ponce home page with the team name over a Ponce skyline, and the official store box",
+      src: "/projects/leones-home.webp",
     },
   },
   {

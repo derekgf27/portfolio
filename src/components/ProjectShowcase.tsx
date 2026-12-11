@@ -93,6 +93,9 @@ export function ProjectShowcase({ project, index, headingLevel: Heading = "h3" }
               Case Study
             </Button>
           </div>
+          {!project.liveUrl && project.liveNote && (
+            <p className="mt-4 text-sm text-muted">{project.liveNote}</p>
+          )}
         </div>
       </div>
     </motion.article>

@@ -154,6 +154,48 @@ export const projects: ProjectCaseStudy[] = [
     },
   },
   {
+    slug: "leones-de-ponce",
+    title: "Leones de Ponce",
+    subtitle: "Pro Basketball Team Website",
+    tagline: "New official site and staff panel for a 14-time BSN champion",
+    description:
+      "The new official website for the Leones de Ponce, a professional basketball team in Puerto Rico's BSN league: news, roster, schedule, live stats from the league, and a panel where staff publish without a developer.",
+    longDescription:
+      "The Leones de Ponce have won the BSN 14 times since 1946. Their old WordPress site sent visitors to a 2021 roster, an empty ticket calendar, and about 40 leftover theme demo pages. The new site is in Spanish with an English version. Scores, box scores, standings, and player stats come from the league's website, and staff publish news, roster changes, and sponsors from their own panel. It is ready at leonesponcebsn.com and opens to the public at launch.",
+    tech: ["Next.js", "React", "TypeScript", "Sanity", "Tailwind CSS", "GitHub Actions", "Nginx"],
+    accomplishments: [
+      "Pulls the schedule, scores, box scores, standings, and player stats from the BSN league site, cached hourly, with the staff's own numbers as a fallback",
+      "Built a staff panel with its own accounts, roles, and activity log, so the team publishes news, roster, and sponsors without a developer",
+      "Moved the old WordPress site's 163 news articles and their images to the new site",
+      "Deploys to the team's server automatically on every push to main, backed by 144 unit tests",
+    ],
+    liveNote: "Launching soon at leonesponcebsn.com.",
+    accent: "#C8102E",
+    problem:
+      "The team's WordPress site had fallen behind. The Players menu opened a 2021 roster of six players, Tickets opened an empty calendar, the store link in the footer showed news, and about 40 demo pages from the theme were still public. Every update meant working around a commercial theme and a dozen plugins.",
+    solution:
+      "A new site built with Next.js, with Sanity holding the content. Game data comes from the league automatically, so scores and standings stay current without anyone typing them. Staff handle everything else from a panel built for them, in Spanish, on a phone if needed.",
+    keyFeatures: [
+      "Home page with the next game, latest news, and sponsors, which switches to an offseason layout after the season ends",
+      "Calendar with every result, box scores, the playoffs, and a button to add a game to your own calendar",
+      "Roster and player pages with season stats from the BSN",
+      "News section that includes the articles from the old site",
+      "Team store that shows the official AC Sports catalogue with live prices and stock",
+      "Sponsorship and season-ticket request forms that arrive in the staff panel",
+      "Spanish and English versions of every page",
+      "Pre-launch mode: visitors see a \"Muy pronto\" page while signed-in staff review the real site",
+    ],
+    technicalChallenges: [
+      "Merging two sources of games. The league supplies dates, scores, and box scores; games entered by staff keep their tickets, broadcast, and recap. Two games less than 36 hours apart count as the same game, which absorbs time zone and typing differences.",
+      "Keeping staff accounts private in a CMS whose content is public. Accounts and logs are stored as documents the public API never serves, with scrypt-hashed passwords, signed session cookies, and sign-in rate limits.",
+    ],
+    screenshot: {
+      label: "Leones de Ponce",
+      alt: "Leones de Ponce home page with the team name over a Ponce skyline, the official store box, and sponsor logos",
+      src: "/projects/leones-homepage.webp",
+    },
+  },
+  {
     slug: "ponce-floor",
     title: "Ponce Floor",
     subtitle: "Floor Cleaning Services Website",

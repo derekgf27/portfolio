@@ -90,6 +90,9 @@ export default async function ProjectPage({ params }: Props) {
               </Button>
             )}
           </div>
+          {project.liveNote && (
+            <p className="mt-4 text-sm text-muted">{project.liveNote}</p>
+          )}
 
           {project.metrics && (
             <div className="mt-12">

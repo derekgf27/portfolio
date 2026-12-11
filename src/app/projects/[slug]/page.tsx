@@ -76,22 +76,28 @@ export default async function ProjectPage({ params }: Props) {
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{project.tagline}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            {project.liveUrl && (
-              <Button href={project.liveUrl} variant="primary" external>
-                {project.liveLabel ?? "Live Demo"}
-                <ArrowUpRight size={16} />
-              </Button>
-            )}
-            {project.githubUrl && (
-              <Button href={project.githubUrl} variant="secondary" external>
-                <Github size={16} />
-                GitHub
-              </Button>
-            )}
-          </div>
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {project.liveUrl && (
+                <Button href={project.liveUrl} variant="primary" external>
+                  {project.liveLabel ?? "Live Demo"}
+                  <ArrowUpRight size={16} />
+                </Button>
+              )}
+              {project.githubUrl && (
+                <Button href={project.githubUrl} variant="secondary" external>
+                  <Github size={16} />
+                  GitHub
+                </Button>
+              )}
+            </div>
+          )}
           {project.liveNote && (
-            <p className="mt-4 text-sm text-muted">{project.liveNote}</p>
+            <p
+              className={`${project.liveUrl || project.githubUrl ? "mt-4" : "mt-8"} text-sm text-muted`}
+            >
+              {project.liveNote}
+            </p>
           )}
 
           {project.metrics && (

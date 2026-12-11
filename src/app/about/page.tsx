@@ -40,9 +40,11 @@ export default function AboutPage() {
                 500 guests.
               </p>
               <p>
-                I build websites for local businesses too, including Ponce Floor
-                and RIR Elevate Group. Both are live on their own domains, with
-                contact forms that reach the owner by email.
+                I build websites for local clients too. The new site for the
+                Leones de Ponce basketball team pulls its scores and stats from
+                the league and launches soon. Ponce Floor and RIR Elevate Group
+                are live on their own domains, with contact forms that reach the
+                owner by email.
               </p>
             </div>
 

@@ -18,7 +18,7 @@ export default function ProjectsPage() {
           eyebrow="Portfolio"
           as="h1"
           title="Projects"
-          description="Two web apps and two client websites, each designed and built end to end."
+          description="Two web apps and three client websites, each designed and built end to end."
         />
 
         <div className="mt-20 space-y-32">

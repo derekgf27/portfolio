@@ -8,8 +8,8 @@ const categories = [
   { key: "frontend" as const, label: "Frontend" },
   { key: "backend" as const, label: "Backend" },
   { key: "databases" as const, label: "Databases" },
-  { key: "cloud" as const, label: "Cloud" },
-  { key: "tools" as const, label: "Developer Tools" },
+  { key: "cloud" as const, label: "Hosting & deploys" },
+  { key: "tools" as const, label: "Developer tools" },
   { key: "languages" as const, label: "Languages" },
 ];
 

@@ -17,6 +17,8 @@ export type ProjectCaseStudy = {
   liveUrl?: string;
   /** Button text for liveUrl; client sites are live products, not demos */
   liveLabel?: string;
+  /** Short note shown under the buttons on the case study page */
+  liveNote?: string;
   githubUrl?: string;
   accent: string;
   metrics?: { value: string; label: string }[];
@@ -41,14 +43,15 @@ export const projects: ProjectCaseStudy[] = [
     description:
       "A baseball analytics app with two portals: analysts score games pitch by pitch, and coaches get lineups, matchups, and a live pitch tracker in the dugout.",
     longDescription:
-      "27Outs turns a scorekeeper's input into the numbers a coaching staff uses. Analysts record every plate appearance and pitch. The app derives batting and pitching stats, splits, spray charts, and scouting reports from those events, and coaches follow along on a tablet in the dugout. The screenshot uses sample data with MLB players; the project is not affiliated with MLB or any team.",
+      "27Outs turns a scorekeeper's input into the numbers a coaching staff uses. Analysts record every plate appearance and pitch. The app derives batting and pitching stats, splits, spray charts, and scouting reports from those events, and coaches follow along on a tablet in the dugout. The data in the demo comes from New York Mets games I tracked myself. The project is not affiliated with MLB or any team.",
     tech: ["React", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
     accomplishments: [
       "Derives 40+ batting and pitching stats, including wOBA, FIP, and whiff rate, from raw game events",
       "Syncs the scorekeeper's screen with the coach's pitch tracker live during games",
       "Generates pre-game, post-game, and player reports as PDFs",
     ],
-    liveUrl: "https://baseball-analytics-ruby.vercel.app/",
+    liveUrl: "https://baseball-analytics-a4jt.vercel.app/",
+    liveNote: "The demo is read-only and needs no account.",
     githubUrl: "https://github.com/derekgf27/BaseballAnalytics",
     accent: "#3b82f6",
     metrics: [
@@ -85,8 +88,8 @@ export const projects: ProjectCaseStudy[] = [
     ],
     futureImprovements: ["Pitch velocity, location, and spin rate tracking"],
     screenshot: {
-      label: "27Outs (sample data using MLB players)",
-      alt: "27Outs analyst dashboard with season record, team batting and pitching stats, insights, and players to watch, using sample data",
+      label: "27Outs (Mets games I tracked)",
+      alt: "27Outs analyst dashboard with season record, team batting and pitching stats, insights, and players to watch, from tracked Mets games",
       src: "/projects/27outs-dashboard.webp",
     },
   },

@@ -27,9 +27,10 @@ export function HomeHero() {
             </p>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground md:text-lg">
-              Analytics platforms, reservation systems, enterprise tools, and custom
-              business websites — built end-to-end and shipped for teams and clients
-              that need them to work every day.
+              I build full-stack web apps from Ponce, Puerto Rico, including a
+              baseball analytics platform with live pitch tracking and the
+              reservation system a local restaurant uses for events of up to 500
+              guests.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">

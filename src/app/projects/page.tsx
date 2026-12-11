@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { SectionHeader } from "@/components/SectionHeader";
+import { pageMetadata } from "@/lib/metadata";
 import { projects } from "@/lib/projects";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
   description:
-    "Production applications and client websites — baseball analytics, event reservations, enterprise IT, and custom business sites.",
-};
+    "27Outs baseball analytics, Antesala event reservations, and websites for businesses in Puerto Rico.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
@@ -15,13 +16,14 @@ export default function ProjectsPage() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           eyebrow="Portfolio"
-          title="Products & case studies"
-          description="Each project is a real problem — analytics platforms, ops tools, and custom business websites designed and shipped to production."
+          as="h1"
+          title="Projects"
+          description="Two web apps and two client websites, each designed and built end to end."
         />
 
         <div className="mt-20 space-y-32">
           {projects.map((project, i) => (
-            <ProjectShowcase key={project.slug} project={project} index={i} featured />
+            <ProjectShowcase key={project.slug} project={project} index={i} headingLevel="h2" />
           ))}
         </div>
       </div>

@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <p className="text-sm font-medium text-foreground">{siteConfig.name}</p>
           <p className="mt-1 max-w-sm text-sm text-muted">
-            Building production software and custom websites that help organizations and local businesses operate and grow.
+            Software engineer in Ponce, Puerto Rico.
           </p>
         </div>
 

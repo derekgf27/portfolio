@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
 import { Metrics } from "@/components/Metrics";
 import { ScreenshotMockup } from "@/components/ScreenshotMockup";
+import { pageMetadata } from "@/lib/metadata";
 import { getProjectBySlug, getProjectSlugs } from "@/lib/projects";
+import { accentStyle } from "@/lib/utils";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -19,22 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
-  const image = project.screenshots[0]?.src;
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.description,
-    openGraph: {
-      title: `${project.title} — Case Study`,
-      description: project.description,
-      images: image ? [{ url: image }] : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${project.title} — Case Study`,
-      description: project.description,
-      images: image ? [image] : undefined,
-    },
-  };
+    path: `/projects/${project.slug}`,
+    image: project.screenshot.src,
+  });
 }
 
 function CaseStudySection({
@@ -74,8 +66,8 @@ export default async function ProjectPage({ params }: Props) {
           </Link>
 
           <p
-            className="mt-8 text-xs font-medium uppercase tracking-widest"
-            style={{ color: project.accent }}
+            className="project-accent mt-8 text-xs font-medium uppercase tracking-widest"
+            style={accentStyle(project.accent)}
           >
             {project.subtitle}
           </p>
@@ -87,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl && (
               <Button href={project.liveUrl} variant="primary" external>
-                Live Demo
+                {project.liveLabel ?? "Live Demo"}
                 <ArrowUpRight size={16} />
               </Button>
             )}
@@ -108,10 +100,8 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="mx-auto max-w-6xl px-6 pb-16">
           <ScreenshotMockup
-            label={project.screenshots[0]?.label ?? "Overview"}
-            variant={project.screenshots[0]?.variant ?? "dashboard"}
-            src={project.screenshots[0]?.src}
-            accent={project.accent}
+            {...project.screenshot}
+            sizes="(max-width: 1152px) 100vw, 1104px"
             priority
             className="glow"
           />
@@ -136,16 +126,18 @@ export default async function ProjectPage({ params }: Props) {
           <ul className="space-y-2">
             {project.keyFeatures.map((f) => (
               <li key={f} className="flex gap-2">
-                <span style={{ color: project.accent }}>—</span>
+                <span className="project-accent" style={accentStyle(project.accent)}>—</span>
                 {f}
               </li>
             ))}
           </ul>
         </CaseStudySection>
 
-        <CaseStudySection title="Architecture">
-          <p className="leading-relaxed">{project.architecture}</p>
-        </CaseStudySection>
+        {project.architecture && (
+          <CaseStudySection title="Architecture">
+            <p className="leading-relaxed">{project.architecture}</p>
+          </CaseStudySection>
+        )}
 
         <CaseStudySection title="Tech Stack">
           <div className="flex flex-wrap gap-2">
@@ -160,40 +152,48 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </CaseStudySection>
 
-        <CaseStudySection title="Database Design">
-          <p className="leading-relaxed">{project.databaseDesign}</p>
-        </CaseStudySection>
+        {project.databaseDesign && (
+          <CaseStudySection title="Database Design">
+            <p className="leading-relaxed">{project.databaseDesign}</p>
+          </CaseStudySection>
+        )}
 
-        <CaseStudySection title="Technical Challenges">
-          <ul className="space-y-3">
-            {project.technicalChallenges.map((c) => (
-              <li key={c} className="rounded-xl border border-border bg-surface-elevated/50 p-4 text-sm leading-relaxed">
-                {c}
-              </li>
-            ))}
-          </ul>
-        </CaseStudySection>
+        {project.technicalChallenges && (
+          <CaseStudySection title="Technical Challenges">
+            <ul className="space-y-3">
+              {project.technicalChallenges.map((c) => (
+                <li key={c} className="rounded-xl border border-border bg-surface-elevated/50 p-4 text-sm leading-relaxed">
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </CaseStudySection>
+        )}
 
-        <CaseStudySection title="Lessons Learned">
-          <ul className="space-y-2">
-            {project.lessonsLearned.map((l) => (
-              <li key={l} className="flex gap-2">
-                <span style={{ color: project.accent }}>→</span>
-                {l}
-              </li>
-            ))}
-          </ul>
-        </CaseStudySection>
+        {project.lessonsLearned && (
+          <CaseStudySection title="Lessons Learned">
+            <ul className="space-y-2">
+              {project.lessonsLearned.map((l) => (
+                <li key={l} className="flex gap-2">
+                  <span className="project-accent" style={accentStyle(project.accent)}>→</span>
+                  {l}
+                </li>
+              ))}
+            </ul>
+          </CaseStudySection>
+        )}
 
-        <CaseStudySection title="Future Improvements">
-          <ul className="space-y-2">
-            {project.futureImprovements.map((f) => (
-              <li key={f} className="text-sm">
-                • {f}
-              </li>
-            ))}
-          </ul>
-        </CaseStudySection>
+        {project.futureImprovements && (
+          <CaseStudySection title="Future Improvements">
+            <ul className="space-y-2">
+              {project.futureImprovements.map((f) => (
+                <li key={f} className="text-sm">
+                  • {f}
+                </li>
+              ))}
+            </ul>
+          </CaseStudySection>
+        )}
       </div>
     </article>
   );

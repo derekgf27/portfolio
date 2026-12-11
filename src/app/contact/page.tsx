@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionHeader } from "@/components/SectionHeader";
+import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description:
     "Get in touch with Derek Garcia for software engineering roles and client projects.",
-};
+  path: "/contact",
+});
 
 const linkClass =
   "flex items-center gap-3 text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg";
@@ -23,14 +24,15 @@ export default function ContactPage() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           eyebrow="Contact"
+          as="h1"
           title="Let's connect"
-          description="Open to software engineering roles and client projects where shipping reliable software matters."
+          description="I'm open to software engineering roles and client projects, in English or Spanish."
           align="center"
         />
 
         <div className="mx-auto mt-16 grid max-w-4xl gap-8 md:grid-cols-2">
           <div className="rounded-2xl border border-border bg-surface-elevated/50 p-8">
-            <h3 className="text-lg font-semibold">Direct contact</h3>
+            <h2 className="text-lg font-semibold">Direct contact</h2>
             <ul className="mt-6 space-y-4">
               <li>
                 <a href={`mailto:${siteConfig.email}`} className={linkClass}>
@@ -82,7 +84,7 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-2xl border border-border bg-surface-elevated/50 p-8">
-            <h3 className="text-lg font-semibold">Send a message</h3>
+            <h2 className="text-lg font-semibold">Send a message</h2>
             <ContactForm />
           </div>
         </div>

@@ -21,7 +21,7 @@ export function HeroRoles() {
         </div>
 
         <ul className="divide-y divide-border">
-          {siteConfig.rotatingTitles.map((title, i) => (
+          {siteConfig.focusAreas.map((title, i) => (
             <motion.li
               key={title}
               initial={reduce ? false : { opacity: 0, x: 12 }}

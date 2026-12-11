@@ -114,6 +114,17 @@ export default async function ProjectPage({ params }: Props) {
             priority
             className="glow"
           />
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {project.gallery.map((shot) => (
+                <ScreenshotMockup
+                  key={shot.src}
+                  {...shot}
+                  sizes="(max-width: 768px) 100vw, 540px"
+                />
+              ))}
+            </div>
+          )}
         </div>
       </header>
 

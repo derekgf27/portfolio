@@ -32,6 +32,8 @@ export type ProjectCaseStudy = {
   lessonsLearned?: string[];
   futureImprovements?: string[];
   screenshot: ProjectScreenshot;
+  /** More screens, shown under the main screenshot on the case study page */
+  gallery?: ProjectScreenshot[];
 };
 
 export const projects: ProjectCaseStudy[] = [
@@ -92,6 +94,18 @@ export const projects: ProjectCaseStudy[] = [
       alt: "27Outs dashboard with the biggest concern, team batting and pitching stats, players to watch, and recent results from tracked Mets games",
       src: "/projects/27outs-dashboard-light.webp",
     },
+    gallery: [
+      {
+        label: "Game review",
+        alt: "27Outs game review for the Mets at the Braves on July 5, 2026, with the line score, winning and losing pitchers, and batting and pitching lines",
+        src: "/projects/27outs-game-review.webp",
+      },
+      {
+        label: "Coach pitch tracker",
+        alt: "27Outs pitch tracker for coaches, with the opposing lineup, the pitcher's rates, the current at-bat count, and buttons for each pitch type",
+        src: "/projects/27outs-pitch-tracker.webp",
+      },
+    ],
   },
   {
     slug: "antesala",

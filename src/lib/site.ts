@@ -38,7 +38,7 @@ export const techStack = {
   backend: ["Node.js", "REST APIs", "Supabase Auth", "Firebase Auth"],
   databases: ["PostgreSQL", "Supabase", "Firebase Firestore", "Sanity"],
   cloud: ["Vercel", "GitHub Actions", "Nginx"],
-  tools: ["Git", "GitHub", "VS Code", "Vitest", "Figma"],
+  tools: ["Git", "GitHub", "VS Code", "Vitest"],
   languages: ["TypeScript", "JavaScript", "SQL"],
 };
 

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { HomeHero } from "@/components/HomeHero";
-import { PhilosophyCards } from "@/components/PhilosophyCards";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { SectionHeader } from "@/components/SectionHeader";
 import { projects } from "@/lib/projects";
@@ -20,15 +19,14 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      <section className="py-24 md:py-32">
+      <section className="pb-24 pt-14 md:pb-32 md:pt-16">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeader
             eyebrow="Projects"
             title="What I've built"
-            description="A baseball analytics platform, a restaurant reservation system, and websites for local businesses."
           />
 
-          <div className="mt-20 space-y-28">
+          <div className="mt-12 space-y-28">
             {featuredProjects.map((project, i) => (
               <ProjectShowcase
                 key={project.slug}
@@ -44,21 +42,8 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent-dim focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg"
             >
               View all projects
-              <ArrowUpRight size={16} />
+              <ArrowRight size={16} />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-surface py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <SectionHeader
-            eyebrow="Approach"
-            title="How I work"
-            description="Three habits behind the projects above."
-          />
-          <div className="mt-12">
-            <PhilosophyCards />
           </div>
         </div>
       </section>

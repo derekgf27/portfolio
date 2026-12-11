@@ -58,7 +58,7 @@ export function ProjectShowcase({ project, index, headingLevel: Heading = "h3" }
 
           <ul className="mt-6 space-y-2">
             {project.accomplishments.slice(0, 3).map((item) => (
-              <li key={item} className="flex gap-2 text-sm text-muted">
+              <li key={item} className="flex gap-2 text-[15px] leading-relaxed text-foreground/75">
                 <span className="project-accent" style={accentStyle(project.accent)}>—</span>
                 {item}
               </li>
@@ -76,20 +76,20 @@ export function ProjectShowcase({ project, index, headingLevel: Heading = "h3" }
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
             {project.liveUrl && (
-              <Button href={project.liveUrl} variant="primary" external>
+              <Button href={project.liveUrl} variant="primary" external compact>
                 {project.liveLabel ?? "Live Demo"}
                 <ArrowUpRight size={16} />
               </Button>
             )}
             {project.githubUrl && (
-              <Button href={project.githubUrl} variant="secondary" external>
+              <Button href={project.githubUrl} variant="secondary" external compact>
                 <Github size={16} />
                 GitHub
               </Button>
             )}
-            <Button href={`/projects/${project.slug}`} variant="secondary">
+            <Button href={`/projects/${project.slug}`} variant="secondary" compact>
               Case Study
             </Button>
           </div>

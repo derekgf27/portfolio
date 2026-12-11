@@ -13,39 +13,33 @@ export const siteConfig = {
     github: "https://github.com/derekgf27",
     linkedin: "https://www.linkedin.com/in/derek-garcia-ferrer-69640524a",
   },
-  focusAreas: [
-    "Full-Stack Web Apps",
-    "Data & Analytics",
-    "Business Operations Tools",
-    "Client Websites",
-  ],
 };
 
 export const philosophy = [
   {
-    title: "Build Real Solutions",
+    title: "Build real solutions",
     description:
       "I start from a job someone already does by hand, like scoring a game or pricing an event, and build the tool that makes it faster.",
   },
   {
-    title: "Design Before Code",
+    title: "Design before code",
     description:
       "I work out the data model first. In 27Outs, storing events instead of totals is what keeps every stat correct after an edit.",
   },
   {
-    title: "Continuous Improvement",
+    title: "Keep improving",
     description:
-      "I release early and keep improving. 27Outs started as a small MVP and grew to include live pitch tracking, roles, and PDF reports.",
+      "I release early and build on it. 27Outs started as a small MVP and grew to include live pitch tracking, roles, and PDF reports.",
   },
 ];
 
 export const techStack = {
-  frontend: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML/CSS"],
-  backend: ["Node.js", "ASP.NET", "REST APIs"],
-  databases: ["PostgreSQL", "SQL Server", "Supabase", "Firebase Firestore"],
-  cloud: ["Vercel", "Firebase", "Supabase"],
-  tools: ["Git", "GitHub", "VS Code", "Figma"],
-  languages: ["TypeScript", "JavaScript", "Python", "SQL"],
+  frontend: ["React", "Next.js", "Tailwind CSS", "HTML/CSS"],
+  backend: ["Node.js", "REST APIs", "Supabase Auth", "Firebase Auth"],
+  databases: ["PostgreSQL", "Supabase", "Firebase Firestore", "Sanity"],
+  cloud: ["Vercel", "GitHub Actions", "Nginx"],
+  tools: ["Git", "GitHub", "VS Code", "Vitest", "Figma"],
+  languages: ["TypeScript", "JavaScript", "SQL"],
 };
 
 export const careerPath = [
